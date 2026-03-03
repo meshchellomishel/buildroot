@@ -1,0 +1,23 @@
+all:
+
+ifneq ($(DOCKER),)
+DOCKER_DIR := /src
+
+DOCKER_IMAGE_NAME := buildroot
+DOCKER_UIDGID := $(shell id -u):$(shell id -g)
+
+# TODO: Make $(O) behaviour consistent
+DOCKER_VARS += $(strip $(foreach v,$(.VARIABLES), \
+	$(if $(and $(filter-out DOCKER%,$(v)),$(filter $(origin $(v)),command line)), \
+	$(if $(filter $(v),O),O=$(DOCKER_DIR)/$(O),$(v)=$($(v))))))
+
+DOCKER_CMD = $(MAKE) $(DOCKER_VARS) $@
+
+%:
+	docker run -ti --rm -v $(CURDIR):$(DOCKER_DIR) -w $(DOCKER_DIR) --network host \
+		-u $(DOCKER_UIDGID) \
+		$(DOCKER_IMAGE_NAME) $(DOCKER_CMD)
+else
+%:
+	$(MAKE) $@
+endif
