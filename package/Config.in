@@ -2912,4 +2912,8 @@ menu "Text editors and viewers"
 	source "package/vim/Config.in"
 endmenu
 
+menu "Custom uname package"
+	source "package/custom-uname/Config.in"
+endmenu
+
 endmenu
