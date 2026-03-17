@@ -14,7 +14,7 @@ DOCKER_VARS += $(strip $(foreach v,$(.VARIABLES), \
 DOCKER_CMD = $(MAKE) $(DOCKER_VARS) $@
 
 %:
-	docker run -ti --rm -v $(CURDIR):$(DOCKER_DIR) -w $(DOCKER_DIR) --network host \
+	docker run -ti --rm -v $(CURDIR):$(DOCKER_DIR):z -w $(DOCKER_DIR) --network host \
 		-u $(DOCKER_UIDGID) \
 		$(DOCKER_IMAGE_NAME) $(DOCKER_CMD)
 else
